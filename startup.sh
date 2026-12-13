@@ -101,11 +101,17 @@ echo "开始配置并运行 Docker 容器..."
 
 # 1. Traffmonetizer (架构自适应)
 cleanup_container "tm" "$TM_IMAGE"
+echo "拉取最新 Traffmonetizer 镜像..."
+docker pull "$TM_IMAGE" || echo "警告：拉取最新 Traffmonetizer 镜像失败，使用本地已有镜像继续。"
+
 echo "运行 Traffmonetizer 容器..."
 docker run -d --restart=always --name tm "$TM_IMAGE" start accept --token "DDbftbSBWLa7rhwfSpyGUMks4hBB2qc/QEC3TUVpVLA="
 
 # 2. EarnFM Client
 cleanup_container "earnfm-client" "earnfm/earnfm-client:latest"
+echo "拉取最新 EarnFM Client 镜像..."
+docker pull earnfm/earnfm-client:latest || echo "警告：拉取最新 EarnFM Client 镜像失败，使用本地已有镜像继续。"
+
 echo "运行 EarnFM Client 容器..."
 docker run -d --restart=always -e EARNFM_TOKEN="a34cb8fb-bed5-4adb-8b22-a8d5e21935b0" --name earnfm-client earnfm/earnfm-client:latest
 
