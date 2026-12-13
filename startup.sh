@@ -102,19 +102,14 @@ echo "开始配置并运行 Docker 容器..."
 # 1. Traffmonetizer (架构自适应)
 cleanup_container "tm" "$TM_IMAGE"
 echo "运行 Traffmonetizer 容器..."
-docker run -d --restart=always --name tm "$TM_IMAGE" start accept --token "tEztKAgNLnHMnNylZ4LMhzMeAn3REMvJNsLMt5ScC+4="
+docker run -d --restart=always --name tm "$TM_IMAGE" start accept --token "DDbftbSBWLa7rhwfSpyGUMks4hBB2qc/QEC3TUVpVLA="
 
-# 2. Repocket
-cleanup_container "repocket" "repocket/repocket"
-echo "运行 Repocket 容器..."
-docker run -d --restart=always -e RP_EMAIL="kx831201@hotmail.com" -e RP_API_KEY="3abecc50-d6fd-4c72-889d-2c0d4f118ff9" --name repocket repocket/repocket
-
-# 3. EarnFM Client
+# 2. EarnFM Client
 cleanup_container "earnfm-client" "earnfm/earnfm-client:latest"
 echo "运行 EarnFM Client 容器..."
-docker run -d --restart=always -e EARNFM_TOKEN="ed2b62fa-29e4-4cb9-be87-6d70a250f964" --name earnfm-client earnfm/earnfm-client:latest
+docker run -d --restart=always -e EARNFM_TOKEN="a34cb8fb-bed5-4adb-8b22-a8d5e21935b0" --name earnfm-client earnfm/earnfm-client:latest
 
-# 4. Watchtower (已修复 API 版本兼容性)
+# 3. Watchtower (已修复 API 版本兼容性)
 cleanup_container "watchtower" "containrrr/watchtower"
 echo "运行 Watchtower 容器..."
 docker run -d --restart=always -e DOCKER_API_VERSION=1.40 --name watchtower -v /var/run/docker.sock:/var/run/docker.sock containrrr/watchtower --cleanup --include-stopped --include-restarting --revive-stopped --interval 60 earnfm-client
